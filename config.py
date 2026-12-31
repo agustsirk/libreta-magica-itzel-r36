@@ -33,20 +33,20 @@ PAGE_BOTTOM = SCREEN_H - FOOTER_H - 4
 PAGE_W = PAGE_RIGHT - PAGE_LEFT
 PAGE_H = PAGE_BOTTOM - PAGE_TOP
 
-# Paleta de 12 colores vibrantes estilo caja de colores escolar de Itzel
+# Paleta de 12 colores vibrantes con los favoritos de Itzel (Negro y Azul) al frente
 COLOR_PALETTE: List[Dict[str, object]] = [
+    {"id": "negro", "name": "Negro", "rgb": (28, 32, 42)},
+    {"id": "azul_electrico", "name": "Azul Rey", "rgb": (36, 114, 242)},
+    {"id": "azul_cielo", "name": "Azul Cielo", "rgb": (78, 186, 252)},
+    {"id": "azul_marino", "name": "Azul Marino", "rgb": (34, 58, 138)},
+    {"id": "turquesa", "name": "Turquesa", "rgb": (48, 206, 214)},
+    {"id": "morado", "name": "Morado", "rgb": (152, 92, 214)},
+    {"id": "rosa", "name": "Rosa", "rgb": (242, 114, 178)},
     {"id": "rojo", "name": "Rojo", "rgb": (232, 68, 86)},
     {"id": "naranja", "name": "Naranja", "rgb": (246, 144, 58)},
     {"id": "amarillo", "name": "Amarillo", "rgb": (248, 212, 68)},
     {"id": "verde", "name": "Verde", "rgb": (78, 196, 108)},
-    {"id": "turquesa", "name": "Turquesa", "rgb": (54, 198, 206)},
-    {"id": "azul_cielo", "name": "Azul cielo", "rgb": (86, 174, 246)},
-    {"id": "azul_marino", "name": "Azul marino", "rgb": (48, 88, 176)},
-    {"id": "morado", "name": "Morado", "rgb": (152, 92, 214)},
-    {"id": "rosa", "name": "Rosa", "rgb": (242, 114, 178)},
-    {"id": "beige", "name": "Piel", "rgb": (242, 196, 158)},
     {"id": "cafe", "name": "Café", "rgb": (142, 92, 58)},
-    {"id": "gris", "name": "Gris", "rgb": (124, 134, 148)},
 ]
 
 COLOR_BY_ID: Dict[str, Tuple[int, int, int]] = {
@@ -54,11 +54,35 @@ COLOR_BY_ID: Dict[str, Tuple[int, int, int]] = {
     for c in COLOR_PALETTE
 }
 COLOR_BY_ID["blanco"] = (252, 250, 245)
-COLOR_BY_ID["negro"] = (38, 42, 54)
+COLOR_BY_ID["beige"] = (242, 196, 158)
+COLOR_BY_ID["gris"] = (124, 134, 148)
 COLOR_BY_ID["olivo"] = (128, 158, 72)
 
-# 4 temas visuales inspirados en la libreta real y el cartel "Amo a mi familia" de Itzel
+# 5 temas visuales encabezados por los colores favoritos de Itzel: NEGRO Y AZUL
 THEMES: List[Dict[str, object]] = [
+    {
+        "id": "negro_azul_itzel",
+        "name": "Negro y Azul (Itzel)",
+        "cover_bg": (20, 26, 40),
+        "cover_accent": (46, 148, 255),
+        "cover_trim": (82, 218, 255),
+        "desk_bg": (10, 14, 24),
+        "paper_bg": (246, 250, 255),
+        "grid_line": (206, 224, 246),
+        "margin_line": (62, 152, 248),
+        "spiral_ring": (54, 162, 255),
+        "spiral_hole": (24, 34, 54),
+        "ink": (22, 32, 52),
+        "muted": (82, 102, 134),
+        "accent": (36, 118, 242),
+        "accent2": (24, 164, 218),
+        "card_bg": (234, 243, 255),
+        "card_border": (118, 164, 224),
+        "success": (38, 168, 108),
+        "danger": (220, 68, 86),
+        "portal_a": (42, 134, 255),
+        "portal_b": (76, 232, 255),
+    },
     {
         "id": "turquesa_itzel",
         "name": "Libreta Turquesa",

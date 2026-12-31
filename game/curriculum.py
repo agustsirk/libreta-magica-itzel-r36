@@ -18,6 +18,7 @@ from game.models import (
     CuadradoMagico,
     EjercicioDecimal,
     EjercicioFraccion,
+    EjercicioMultiplicacionDecimal,
     EjercicioRecta,
     PasoCadena,
     PatronCuadricula,
@@ -627,4 +628,40 @@ class RepositorioTemario:
                     "..MMM..",
                 ),
             ),
+        ]
+
+    @staticmethod
+    def multiplicaciones_decimales() -> List[EjercicioMultiplicacionDecimal]:
+        """25 ejercicios en 5 niveles progresivos enfocados en multiplicación con punto decimal."""
+        return [
+            # NIVEL 1: 1 decimal x 1 cifra entera (calentamiento)
+            EjercicioMultiplicacionDecimal(1, "Nivel 1 · Primer Paso", "2.4", "3", "72", 1, "7.2", "24 × 3 = 72 · Recorre 1 lugar: 7.2"),
+            EjercicioMultiplicacionDecimal(1, "Nivel 1 · Primer Paso", "3.5", "2", "70", 1, "7.0", "35 × 2 = 70 · Recorre 1 lugar: 7.0 (o 7)"),
+            EjercicioMultiplicacionDecimal(1, "Nivel 1 · Primer Paso", "4.2", "4", "168", 1, "16.8", "42 × 4 = 168 · Recorre 1 lugar: 16.8"),
+            EjercicioMultiplicacionDecimal(1, "Nivel 1 · Primer Paso", "6.3", "5", "315", 1, "31.5", "63 × 5 = 315 · Recorre 1 lugar: 31.5"),
+            EjercicioMultiplicacionDecimal(1, "Nivel 1 · Primer Paso", "7.8", "4", "312", 1, "31.2", "78 × 4 = 312 · Recorre 1 lugar: 31.2"),
+            # NIVEL 2: Centésimos x 1 cifra entera
+            EjercicioMultiplicacionDecimal(2, "Nivel 2 · Centésimos", "1.25", "4", "500", 2, "5.00", "125 × 4 = 500 · Recorre 2 lugares: 5.00 (o 5)"),
+            EjercicioMultiplicacionDecimal(2, "Nivel 2 · Centésimos", "2.34", "2", "468", 2, "4.68", "234 × 2 = 468 · Recorre 2 lugares: 4.68"),
+            EjercicioMultiplicacionDecimal(2, "Nivel 2 · Centésimos", "3.15", "3", "945", 2, "9.45", "315 × 3 = 945 · Recorre 2 lugares: 9.45"),
+            EjercicioMultiplicacionDecimal(2, "Nivel 2 · Centésimos", "4.08", "5", "2040", 2, "20.40", "408 × 5 = 2040 · Recorre 2 lugares: 20.40"),
+            EjercicioMultiplicacionDecimal(2, "Nivel 2 · Centésimos", "6.45", "6", "3870", 2, "38.70", "645 × 6 = 3870 · Recorre 2 lugares: 38.70"),
+            # NIVEL 3: Decimal x Decimal (del cuaderno Trabajo #17)
+            EjercicioMultiplicacionDecimal(3, "Nivel 3 · Dos Puntos", "5.3", "7.4", "3922", 2, "39.22", "53 × 74 = 3922 · 1 + 1 = 2 decimales → 39.22"),
+            EjercicioMultiplicacionDecimal(3, "Nivel 3 · Dos Puntos", "4.9", "8.1", "3969", 2, "39.69", "49 × 81 = 3969 · 1 + 1 = 2 decimales → 39.69"),
+            EjercicioMultiplicacionDecimal(3, "Nivel 3 · Dos Puntos", "1.8", "8.3", "1494", 2, "14.94", "18 × 83 = 1494 · 1 + 1 = 2 decimales → 14.94"),
+            EjercicioMultiplicacionDecimal(3, "Nivel 3 · Dos Puntos", "8.2", "5.3", "4346", 2, "43.46", "82 × 53 = 4346 · 1 + 1 = 2 decimales → 43.46"),
+            EjercicioMultiplicacionDecimal(3, "Nivel 3 · Dos Puntos", "9.4", "1.3", "1222", 2, "12.22", "94 × 13 = 1222 · 1 + 1 = 2 decimales → 12.22"),
+            # NIVEL 4: 3 cifras x 2 cifras con decimales (del cuaderno)
+            EjercicioMultiplicacionDecimal(4, "Nivel 4 · Reto 3×2", "7.42", "4.6", "34132", 3, "34.132", "742 × 46 = 34132 · 2 + 1 = 3 decimales → 34.132"),
+            EjercicioMultiplicacionDecimal(4, "Nivel 4 · Reto 3×2", "6.71", "3.6", "24156", 3, "24.156", "671 × 36 = 24156 · 2 + 1 = 3 decimales → 24.156"),
+            EjercicioMultiplicacionDecimal(4, "Nivel 4 · Reto 3×2", "36.8", "6.3", "23184", 2, "231.84", "368 × 63 = 23184 · 1 + 1 = 2 decimales → 231.84"),
+            EjercicioMultiplicacionDecimal(4, "Nivel 4 · Reto 3×2", "34.3", "8.2", "28126", 2, "281.26", "343 × 82 = 28126 · 1 + 1 = 2 decimales → 281.26"),
+            EjercicioMultiplicacionDecimal(4, "Nivel 4 · Reto 3×2", "12.5", "3.4", "4250", 2, "42.50", "125 × 34 = 4250 · 1 + 1 = 2 decimales → 42.50"),
+            # NIVEL 5: Experta 5° B (Centésimos x Centésimos)
+            EjercicioMultiplicacionDecimal(5, "Nivel 5 · Experta 5°B", "15.26", "4.06", "619556", 4, "61.9556", "1526 × 406 = 619556 · 2 + 2 = 4 decimales → 61.9556"),
+            EjercicioMultiplicacionDecimal(5, "Nivel 5 · Experta 5°B", "45.15", "5.25", "2370375", 4, "237.0375", "4515 × 525 = 2370375 · 2 + 2 = 4 decimales → 237.0375"),
+            EjercicioMultiplicacionDecimal(5, "Nivel 5 · Experta 5°B", "12.35", "2.4", "29640", 3, "29.640", "1235 × 24 = 29640 · 2 + 1 = 3 decimales → 29.640"),
+            EjercicioMultiplicacionDecimal(5, "Nivel 5 · Experta 5°B", "32.16", "1.25", "402000", 4, "40.2000", "3216 × 125 = 402000 · 2 + 2 = 4 decimales → 40.2"),
+            EjercicioMultiplicacionDecimal(5, "Nivel 5 · Experta 5°B", "18.45", "3.12", "575640", 4, "57.5640", "1845 × 312 = 575640 · 2 + 2 = 4 decimales → 57.564"),
         ]

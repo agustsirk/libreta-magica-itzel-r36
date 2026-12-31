@@ -67,17 +67,17 @@ class PaginaIndice(PaginaBase):
 
         cols = 2
         card_w = (PAGE_W - 44) // 2
-        card_h = 68
+        card_h = 60
         start_x = PAGE_LEFT + 20
-        start_y = PAGE_TOP + 36
+        start_y = PAGE_TOP + 34
         gap_x = 12
-        gap_y = 10
+        gap_y = 7
 
         cat_colors = {
             "ARTE": (232, 82, 152),
-            "MATE": (52, 146, 224),
-            "DATOS": (46, 178, 138),
-            "CIENCIA": (152, 92, 214),
+            "MATE": (36, 118, 242),
+            "DATOS": (38, 168, 108),
+            "CIENCIA": (142, 92, 224),
         }
 
         for i, (page_idx, page) in enumerate(destinos):
@@ -92,29 +92,29 @@ class PaginaIndice(PaginaBase):
             is_sel = i == self.sel
             done = self.app.progreso.tiene_sello(page.page_id)
             bg = theme["accent"] if is_sel else (255, 254, 249)
-            border = (255, 224, 92) if is_sel else theme["card_border"]
-            ui.draw_card(surf, rect, bg, border, 3 if is_sel else 2, 11)
+            border = (82, 218, 255) if is_sel else theme["card_border"]
+            ui.draw_card(surf, rect, bg, border, 3 if is_sel else 2, 10)
 
             # Badge de categoría
             bcol = (255, 255, 255) if is_sel else cat_colors.get(page.categoria, theme["accent2"])
             btfg = theme["accent"] if is_sel else (255, 255, 255)
-            badge = ui.font(11, bold=True).render(page.categoria, True, btfg)
-            brect = pygame.Rect(rect.x + 8, rect.y + 8, badge.get_width() + 10, 18)
-            pygame.draw.rect(surf, bcol, brect, border_radius=6)
-            surf.blit(badge, (brect.x + 5, brect.y + 2))
+            badge = ui.font(10, bold=True).render(page.categoria, True, btfg)
+            brect = pygame.Rect(rect.x + 8, rect.y + 6, badge.get_width() + 10, 16)
+            pygame.draw.rect(surf, bcol, brect, border_radius=5)
+            surf.blit(badge, (brect.x + 5, brect.y + 1))
 
             # Número de hoja y sello completado
             fg_main = (255, 255, 255) if is_sel else theme["ink"]
-            fg_sub = (255, 236, 246) if is_sel else theme["muted"]
-            num_s = ui.font(13, bold=True).render(f"#{page_idx - 1}", True, fg_sub)
-            surf.blit(num_s, (rect.right - num_s.get_width() - (32 if done else 10), rect.y + 8))
+            fg_sub = (224, 240, 255) if is_sel else theme["muted"]
+            num_s = ui.font(12, bold=True).render(f"#{page_idx - 1}", True, fg_sub)
+            surf.blit(num_s, (rect.right - num_s.get_width() - (28 if done else 10), rect.y + 6))
 
             if done:
-                pygame.draw.circle(surf, (44, 118, 214) if not is_sel else (255, 232, 102), (rect.right - 16, rect.y + 18), 10, 2)
-                chk = ui.font(12, bold=True).render("✓", True, (44, 118, 214) if not is_sel else (255, 232, 102))
-                surf.blit(chk, (rect.right - 16 - chk.get_width() // 2, rect.y + 18 - chk.get_height() // 2))
+                pygame.draw.circle(surf, (44, 118, 214) if not is_sel else (82, 218, 255), (rect.right - 15, rect.y + 15), 9, 2)
+                chk = ui.font(11, bold=True).render("✓", True, (44, 118, 214) if not is_sel else (82, 218, 255))
+                surf.blit(chk, (rect.right - 15 - chk.get_width() // 2, rect.y + 15 - chk.get_height() // 2))
 
-            t_surf = ui.font(14, bold=True).render(page.titulo, True, fg_main)
+            t_surf = ui.font(13, bold=True).render(page.titulo, True, fg_main)
             d_surf = ui.font(11).render(page.descripcion_indice, True, fg_sub)
-            surf.blit(t_surf, (rect.x + 10, rect.y + 30))
-            surf.blit(d_surf, (rect.x + 10, rect.y + 49))
+            surf.blit(t_surf, (rect.x + 10, rect.y + 24))
+            surf.blit(d_surf, (rect.x + 10, rect.y + 42))

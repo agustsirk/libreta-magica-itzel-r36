@@ -39,11 +39,11 @@ class PaginaPortada(PaginaBase):
     con_cuadricula = False
 
     MENU_OPCIONES: Tuple[Tuple[str, str], ...] = (
-        ("abrir", "Abrir Libreta (Hoja 1)"),
+        ("mult_dec", "Multiplicación con Decimales (5 Niveles ★)"),
+        ("dibujo", "Estudio de Dibujo (Objetos + Imprimir)"),
+        ("galeria", "Mis Dibujos Guardados (Galería)"),
         ("indice", "Ver Índice de Todas las Hojas"),
-        ("dibujo", "Ir Directo a mi Estudio de Dibujo"),
         ("transicion", "Cambio de Hoja: "),
-        ("tema", "Color de Libreta: "),
     )
 
     def __init__(self, app) -> None:
@@ -51,7 +51,7 @@ class PaginaPortada(PaginaBase):
         self.sel: int = 0
 
     def footer_hints(self) -> str:
-        return "↑/↓: Elegir  |  A: Entrar  |  R1: Abrir Libreta  |  L2: Hoja/Portal  |  R2: Color"
+        return "↑/↓: Elegir  |  A: Entrar  |  R1: Abrir  |  L2: Hoja/Portal  |  R2: Color"
 
     def handle_input(self, frame: InputFrame) -> None:
         if frame.dy != 0:
@@ -59,16 +59,16 @@ class PaginaPortada(PaginaBase):
             self.app.audio.play("click")
         if frame.a:
             key = self.MENU_OPCIONES[self.sel][0]
-            if key == "abrir":
-                self.app.ir_a_pagina(2, direccion=1)
+            if key == "mult_dec":
+                self.app.ir_a_pagina_id("multiplicacion_decimal")
+            elif key == "dibujo":
+                self.app.abrir_estudio_dibujo("objetos")
+            elif key == "galeria":
+                self.app.abrir_estudio_dibujo("galeria")
             elif key == "indice":
                 self.app.ir_a_pagina(1, direccion=1)
-            elif key == "dibujo":
-                self.app.ir_a_pagina_id("dibujo_libre")
             elif key == "transicion":
                 self.app.alternar_transicion()
-            elif key == "tema":
-                self.app.siguiente_tema()
 
     def draw(self, surf: pygame.Surface, theme: Dict[str, object]) -> None:
         ui = self.app.ui

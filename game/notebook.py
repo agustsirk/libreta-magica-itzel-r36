@@ -35,6 +35,7 @@ from game.pages.data_science_pages import (
     PaginaGraficasBarras,
     PaginaTablas,
 )
+from game.pages.decimal_mult_page import PaginaMultiplicacionDecimal
 from game.pages.index_page import PaginaIndice
 from game.pages.math_pages import (
     PaginaCuadradoMagico,
@@ -44,6 +45,7 @@ from game.pages.math_pages import (
     PaginaOperaciones,
     PaginaRectaNumerica,
 )
+from game.printer import ExportadorImpresion
 from game.storage import GestorProgreso
 from game.transitions import GestorTransiciones
 from game.ui_kit import DibujadorLibreta
@@ -54,12 +56,12 @@ class LibretaApp:
 
     PAUSE_ITEMS = (
         ("continuar", "Seguir en esta hoja"),
+        ("mult_dec", "Multiplicación con Decimales (5 Niveles)"),
+        ("galeria", "Mis Dibujos Guardados (Galería / Imprimir)"),
         ("indice", "Ir al Índice de Hojas"),
-        ("dibujo", "Ir a mi Estudio de Dibujo"),
         ("transicion", "Cambio de Hoja: "),
         ("tema", "Color de Libreta: "),
         ("sonido", "Sonido: "),
-        ("portada", "Volver a la Portada"),
         ("salir", "Guardar y Salir"),
     )
 
@@ -85,6 +87,7 @@ class LibretaApp:
         # Composición de subsistemas especializados
         save_file = os.path.join(base_dir, "save_itzel.json")
         self.progreso = GestorProgreso(save_file)
+        self.impresora = ExportadorImpresion(base_dir)
         self.audio = SintetizadorAudio(enabled=self.progreso.perfil.sonido_activo)
         self.input_mgr = InputManager()
         self.ui = DibujadorLibreta()
@@ -94,6 +97,7 @@ class LibretaApp:
         self.paginas: List[PaginaBase] = [
             PaginaPortada(self),
             PaginaIndice(self),
+            PaginaMultiplicacionDecimal(self),
             PaginaDibujoLibre(self),
             PaginaCuadriculaPixel(self),
             PaginaColoreaPorResultado(self, escena="planeta"),
@@ -187,6 +191,18 @@ class LibretaApp:
             pag.draw(target, theme)
             self.ui.draw_footer(target, theme, pag.footer_hints())
 
+    def abrir_estudio_dibujo(self, vista: str = "lienzo") -> None:
+        """Salta al Estudio de Dibujo abriendo directamente el lienzo, objetos o galería."""
+        for i, pag in enumerate(self.paginas):
+            if pag.page_id == "dibujo_libre":
+                if isinstance(pag, PaginaDibujoLibre):
+                    pag.abrir_vista(vista)
+                direction = 1 if i >= self.pagina_idx else -1
+                if i == self.pagina_idx:
+                    return
+                self.ir_a_pagina(i, direccion=direction)
+                return
+
     def _handle_pause_input(self, frame: InputFrame) -> None:
         if frame.b or frame.start_btn:
             self.pausa_abierta = False
@@ -199,12 +215,15 @@ class LibretaApp:
             key = self.PAUSE_ITEMS[self.pausa_sel][0]
             if key == "continuar":
                 self.pausa_abierta = False
+            elif key == "mult_dec":
+                self.pausa_abierta = False
+                self.ir_a_pagina_id("multiplicacion_decimal")
+            elif key == "galeria":
+                self.pausa_abierta = False
+                self.abrir_estudio_dibujo("galeria")
             elif key == "indice":
                 self.pausa_abierta = False
                 self.ir_a_pagina(1, direccion=-1)
-            elif key == "dibujo":
-                self.pausa_abierta = False
-                self.ir_a_pagina_id("dibujo_libre")
             elif key == "transicion":
                 self.alternar_transicion()
             elif key == "tema":
@@ -213,9 +232,6 @@ class LibretaApp:
                 est = self.audio.toggle()
                 self.progreso.perfil.sonido_activo = est
                 self.progreso.guardar()
-            elif key == "portada":
-                self.pausa_abierta = False
-                self.ir_a_pagina(0, direccion=-1)
             elif key == "salir":
                 self.pagina_actual.on_leave()
                 self.progreso.guardar()
@@ -226,13 +242,13 @@ class LibretaApp:
         dim.fill((18, 24, 42, 168))
         surf.blit(dim, (0, 0))
 
-        box = pygame.Rect(120, 96, 480, 520)
+        box = pygame.Rect(100, 96, 520, 520)
         self.ui.draw_card(surf, box, (255, 253, 246), self.theme["accent"], 4, 18)
         t = self.ui.font(24, bold=True).render("MENÚ DE LA LIBRETA DE ITZEL", True, self.theme["accent"])
         surf.blit(t, (box.centerx - t.get_width() // 2, box.y + 18))
 
         for i, (key, base_txt) in enumerate(self.PAUSE_ITEMS):
-            r = pygame.Rect(box.x + 28, box.y + 66 + i * 52, box.width - 56, 44)
+            r = pygame.Rect(box.x + 24, box.y + 66 + i * 52, box.width - 48, 44)
             txt = base_txt
             if key == "transicion":
                 txt += "Portal Mágico ★" if self.transiciones.modo == "portal" else "Vuelta de Hoja ▸"
@@ -244,8 +260,8 @@ class LibretaApp:
             is_sel = i == self.pausa_sel
             bg = self.theme["accent"] if is_sel else (246, 248, 252)
             fg = (255, 255, 255) if is_sel else self.theme["ink"]
-            self.ui.draw_card(surf, r, bg, (255, 224, 92) if is_sel else self.theme["card_border"], 2, 10)
-            s = self.ui.font(18, bold=True).render(("▶ " if is_sel else "   ") + txt, True, fg)
+            self.ui.draw_card(surf, r, bg, (82, 218, 255) if is_sel else self.theme["card_border"], 2, 10)
+            s = self.ui.font(17, bold=True).render(("▶ " if is_sel else "   ") + txt, True, fg)
             surf.blit(s, (r.x + 14, r.centery - s.get_height() // 2))
 
         foot = self.ui.font(13, bold=True).render("SELECT + START: Salida rápida a consola", True, self.theme["muted"])
@@ -304,4 +320,5 @@ class LibretaApp:
                 pygame.display.flip()
         self.pagina_actual.on_leave()
         self.progreso.guardar()
+        self.impresora.detener_servidor()
         pygame.quit()

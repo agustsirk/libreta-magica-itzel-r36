@@ -177,3 +177,31 @@ class PatronCuadricula:
     # Mapa de caracter -> color_id ('.' es blanco/vacío)
     leyenda: Dict[str, str]
     filas: Tuple[str, ...]  # 7 filas de 7 caracteres
+
+
+@dataclass(frozen=True)
+class EjercicioMultiplicacionDecimal:
+    """Ejercicio progresivo de multiplicación con punto decimal (Niveles 1 a 5)."""
+
+    nivel: int  # 1..5
+    nombre_nivel: str
+    factor_a: str
+    factor_b: str
+    producto_entero: str  # Producto ignorando el punto (ej. "3922")
+    cifras_decimales: int  # Total de cifras decimales (ej. 2)
+    respuesta: str  # Respuesta exacta con punto (ej. "39.22")
+    pista: str
+
+
+@dataclass
+class DibujoGuardado:
+    """Registro persistente de un dibujo creado por Itzel en su Galería."""
+
+    dibujo_id: str
+    titulo: str
+    plantilla: str
+    fecha: str
+    cols: int
+    rows: int
+    grid: List[List[str]]
+
