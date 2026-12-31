@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.pyo
+log.txt
+save_itzel.json
+save_itzel.json.tmp
+.pytest_cache/
+preview_*.png
